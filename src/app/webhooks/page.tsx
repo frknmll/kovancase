@@ -30,7 +30,12 @@ export default function WebhooksPage() {
   const [loading, setLoading] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Webhook | null>(null);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<{
+    name: string;
+    url: string;
+    events: string[];
+    secret: string;
+  }>({
     name: '',
     url: '',
     events: [],
@@ -131,7 +136,7 @@ export default function WebhooksPage() {
           ) },
           {
             title: 'İşlemler',
-            render: (_: any, webhook: Webhook) => (
+            render: (_: unknown, webhook: Webhook) => (
               <>
                 <Button size="small" onClick={() => openModal(webhook)} className="mr-2">Düzenle</Button>
                 <Button size="small" danger onClick={() => handleDelete(webhook.id)}>Sil</Button>
@@ -152,25 +157,25 @@ export default function WebhooksPage() {
           <Input
             placeholder="Ad"
             value={form.name}
-            onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm(f => ({ ...f, name: e.target.value }))}
           />
           <Input
             placeholder="URL"
             value={form.url}
-            onChange={e => setForm(f => ({ ...f, url: e.target.value }))}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm(f => ({ ...f, url: e.target.value }))}
           />
           <Select
             mode="multiple"
             placeholder="Eventler"
             value={form.events}
-            onChange={events => setForm(f => ({ ...f, events }))}
+            onChange={(events: string[]) => setForm(f => ({ ...f, events }))}
             options={EVENT_OPTIONS}
             style={{ width: '100%' }}
           />
           <Input.Password
             placeholder="Gizli anahtar (opsiyonel)"
             value={form.secret}
-            onChange={e => setForm(f => ({ ...f, secret: e.target.value }))}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setForm(f => ({ ...f, secret: e.target.value }))}
           />
         </div>
       </Modal>

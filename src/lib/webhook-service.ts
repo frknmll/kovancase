@@ -67,12 +67,16 @@ export class WebhookService {
   /**
    * Deliver webhook to a specific endpoint
    */
-  private async deliverWebhook(webhook: any, payload: WebhookPayload): Promise<void> {
+  private async deliverWebhook(webhook: {
+    id: string;
+    url: string;
+    secret?: string | null;
+  }, payload: WebhookPayload): Promise<void> {
     const delivery = await prisma.webhookDelivery.create({
       data: {
         webhookId: webhook.id,
         event: payload.event,
-        payload: payload as any,
+        payload: JSON.parse(JSON.stringify(payload)),
         url: webhook.url
       }
     });

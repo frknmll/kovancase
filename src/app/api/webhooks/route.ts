@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, url, events, secret, headers } = validation.data;
+    const { name, url, events, secret } = validation.data;
 
     // Create webhook
     const webhook = await prisma.webhook.create({
@@ -67,7 +67,6 @@ export async function POST(request: NextRequest) {
         url,
         events,
         secret,
-        headers: headers || null,
         userId: session.user.id
       }
     });
@@ -102,7 +101,7 @@ export async function PUT(request: NextRequest) {
       data: validation.data
     });
     return NextResponse.json(webhook);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to update webhook' }, { status: 500 });
   }
 }
@@ -119,7 +118,7 @@ export async function DELETE(request: NextRequest) {
       where: { id, userId: session.user.id }
     });
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: 'Failed to delete webhook' }, { status: 500 });
   }
 }

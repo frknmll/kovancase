@@ -147,9 +147,15 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
       })
       
       if (response.ok) {
-        router.push('/dashboard')
+        const result = await response.json()
+        if (result.success) {
+          router.push('/dashboard')
+        } else {
+          setError('Failed to delete item')
+        }
       } else {
-        setError('Failed to delete item')
+        const errorData = await response.json().catch(() => ({ error: 'Unknown error' }))
+        setError(errorData.error || 'Failed to delete item')
       }
     } catch (error) {
       console.error('Error deleting item:', error)

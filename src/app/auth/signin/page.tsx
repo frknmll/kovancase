@@ -15,7 +15,7 @@ export default function SignInPage() {
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
-    await signIn("email", { email, callbackUrl: "/dashboard" })
+    await signIn("nodemailer", { email, callbackUrl: "/dashboard" })
     setIsLoading(false)
   }
 
@@ -47,7 +47,7 @@ export default function SignInPage() {
               <span className="w-full border-t" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-white px-2 text-muted-foreground">Or</span>
+              <span className="bg-white px-2 text-gray-700">Or</span>
             </div>
           </div>
 

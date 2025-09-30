@@ -345,7 +345,7 @@ export default function DashboardPage() {
               <CardDescription>Items in your account</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">{totalItems}</div>
+              <div className="text-3xl font-bold text-purple-700">{totalItems}</div>
             </CardContent>
           </Card>
 
@@ -395,14 +395,14 @@ export default function DashboardPage() {
                   onClick={() => setShowFilters(!showFilters)}
                 >
                   <Filter className="h-4 w-4 mr-1" />
-                  {showFilters ? 'Hide Filters' : 'Show Filters'}
+                  <span className="text-base font-semibold text-gray-900">{showFilters ? 'Hide Filters' : 'Show Filters'}</span>
                 </Button>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={clearFilters}
                 >
-                  Clear All
+                  <span className="text-base font-semibold text-gray-900">Clear All</span>
                 </Button>
               </div>
             </div>
@@ -605,7 +605,7 @@ export default function DashboardPage() {
                   <div key={item.id} className="border rounded-lg p-4 hover:bg-gray-50">
                     <div className="flex items-center justify-between">
                       <div className="flex-1">
-                        <h3 className="font-semibold text-lg">{item.title}</h3>
+                        <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
                         <p className="text-gray-600 text-sm mt-1">{item.description}</p>
                         <div className="flex items-center space-x-4 mt-2">
                           <span className="text-sm font-medium text-green-600">

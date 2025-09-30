@@ -216,12 +216,7 @@ export async function DELETE(
       return NextResponse.json({ error: "Item not found" }, { status: 404 })
     }
 
-    // Delete item (hard delete - you might want soft delete in production)
-    await prisma.item.delete({
-      where: { id: validatedId }
-    })
-
-    // Create audit log for deletion
+    // Create audit log for deletion BEFORE deleting the item
     await prisma.auditLog.create({
       data: {
         action: "deleted",
@@ -236,6 +231,11 @@ export async function DELETE(
         userId: session.user.id,
         itemId: validatedId,
       },
+    })
+
+    // Delete item (hard delete - you might want soft delete in production)
+    await prisma.item.delete({
+      where: { id: validatedId }
     })
 
     return NextResponse.json({ success: true, message: "Item deleted successfully" })

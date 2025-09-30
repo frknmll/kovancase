@@ -39,7 +39,7 @@ export default function HomePage() {
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Deal & Issue Review System
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-800 mb-8 max-w-2xl mx-auto">
             Streamline your review process with automated risk scoring, 
             collaborative workflows, and comprehensive audit trails.
           </p>

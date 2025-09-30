@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { z } from 'zod';
+import { rateLimit } from '@/lib/rate-limit';
 
 const webhookSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -42,6 +43,9 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const limitRes = rateLimit(request);
+  if (limitRes) return limitRes;
+
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -82,6 +86,9 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PUT(request: NextRequest) {
+  const limitRes = rateLimit(request);
+  if (limitRes) return limitRes;
+
   try {
     const session = await auth();
     if (!session?.user?.id) {
@@ -107,6 +114,9 @@ export async function PUT(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  const limitRes = rateLimit(request);
+  if (limitRes) return limitRes;
+
   try {
     const session = await auth();
     if (!session?.user?.id) {

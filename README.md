@@ -1,33 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ReviewBoard - Deal/Issue Review System
 
-## Getting Started
+## Kurulum ve Çalıştırma
 
-First, run the development server:
+1. **Bağımlılıkları yükleyin:**
+   ```sh
+   npm install
+   ```
+2. **Gerekli ortam değişkenlerini ayarlayın:**
+   - `.env` dosyasını doldurun (örnek: GitHub OAuth, Neon Postgres, Redis bağlantı bilgileri).
+3. **Veritabanı migrasyonlarını çalıştırın:**
+   ```sh
+   npx prisma migrate dev
+   ```
+4. **Geliştirme sunucusunu başlatın:**
+   ```sh
+   npm run dev
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Özellikler ve Tasarım Kararları
+- **Zod:** API endpointlerinde veri doğrulama.
+- **Webhook Sistemi:** Kullanıcı tanımlı event'ler için dış sistemlere bildirim.
+- **Rules Engine:** Risk puanlaması için esnek kural tanımlama.
+- **node-cron:** High-risk item'ları otomatik etiketlemek için arka plan job.
+- **Redis Caching:** Liste sonuçlarında hızlı yanıt için cache.
+- **Rate Limiting:** API endpointlerinde IP bazlı istek sınırı.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Test
+- Rate limit ve cache davranışını Postman/curl ile test edebilirsiniz.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Notlar
+- Sunucu başlatılırken `src/app/_jobs.ts` ve `src/jobs/index.ts` ile cron job otomatik başlar.
+- Redis ve rate limit kodları sadece sunucu tarafında çalışır, React hook'ları client bileşenlerinde kullanılır.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 

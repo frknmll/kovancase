@@ -151,17 +151,13 @@ export class WebhookService {
     return `sha256=${hashHex}`;
   }
 
-  /**
-   * Schedule webhook retry (in a real app, you'd use a job queue)
-   */
   private async scheduleRetry(deliveryId: string, retryCount: number): Promise<void> {
-    // Exponential backoff: 1min, 5min, 15min
+
     const delayMinutes = Math.pow(5, retryCount - 1);
     
     console.log(`Scheduling webhook retry ${retryCount} in ${delayMinutes} minutes for delivery ${deliveryId}`);
     
-    // In a production app, you would use a proper job queue like Bull, Agenda, or cloud functions
-    // For demo purposes, we'll just log the retry scheduling
+
     setTimeout(async () => {
       try {
         const delivery = await prisma.webhookDelivery.findUnique({

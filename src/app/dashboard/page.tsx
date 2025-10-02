@@ -422,7 +422,7 @@ export default function DashboardPage() {
                       placeholder="Search title, description..."
                       value={filters.search}
                       onChange={(e) => handleFilterChange('search', e.target.value)}
-                      className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                      className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900 placeholder-gray-600"
                     />
                   </div>
                 </div>
@@ -435,7 +435,7 @@ export default function DashboardPage() {
                   <select
                     value={filters.status}
                     onChange={(e) => handleFilterChange('status', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900"
                   >
                     <option value="">All Statuses</option>
                     <option value="NEW">New</option>
@@ -453,7 +453,7 @@ export default function DashboardPage() {
                   <select
                     value={filters.priority}
                     onChange={(e) => handleFilterChange('priority', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900"
                   >
                     <option value="">All Priorities</option>
                     <option value="LOW">Low</option>
@@ -470,7 +470,7 @@ export default function DashboardPage() {
                   <select
                     value={filters.tag}
                     onChange={(e) => handleFilterChange('tag', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900"
                   >
                     <option value="">All Tags</option>
                     {allTags.map((tag) => (
@@ -493,7 +493,7 @@ export default function DashboardPage() {
                     max="100"
                     value={filters.minRiskScore}
                     onChange={(e) => handleFilterChange('minRiskScore', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900 placeholder-gray-600"
                   />
                 </div>
 
@@ -509,7 +509,7 @@ export default function DashboardPage() {
                     max="100"
                     value={filters.maxRiskScore}
                     onChange={(e) => handleFilterChange('maxRiskScore', e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-gray-900 placeholder-gray-600"
                   />
                 </div>
               </div>
@@ -592,11 +592,11 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             {loading ? (
-              <div className="text-center text-gray-500 py-8">
+              <div className="text-center text-gray-700 py-8">
                 Loading items...
               </div>
             ) : items.length === 0 ? (
-              <div className="text-center text-gray-500 py-8">
+              <div className="text-center text-gray-700 py-8">
                 No items found. Create your first item to get started.
               </div>
             ) : (
@@ -679,7 +679,7 @@ export default function DashboardPage() {
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg p-6 w-full max-w-md">
-            <h3 className="text-lg font-semibold mb-4">Add New Item</h3>
+            <h3 className="text-lg font-semibold mb-4 text-gray-900">Add New Item</h3>
             <form action={createItem}>
               <div className="space-y-4">
                 <div>
@@ -691,7 +691,7 @@ export default function DashboardPage() {
                     id="title"
                     name="title"
                     required
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-600"
                     placeholder="Enter item title"
                   />
                 </div>
@@ -704,7 +704,7 @@ export default function DashboardPage() {
                     name="description"
                     required
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-600"
                     placeholder="Enter item description"
                   />
                 </div>
@@ -719,7 +719,7 @@ export default function DashboardPage() {
                     required
                     min="0"
                     step="0.01"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-600"
                     placeholder="0.00"
                   />
                 </div>
@@ -731,7 +731,7 @@ export default function DashboardPage() {
                     id="priority"
                     name="priority"
                     defaultValue="MEDIUM"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
                   >
                     <option value="LOW">Low</option>
                     <option value="MEDIUM">Medium</option>
@@ -746,7 +746,7 @@ export default function DashboardPage() {
                     type="text"
                     id="tags"
                     name="tags"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 placeholder-gray-600"
                     placeholder="urgent, critical, review"
                   />
                 </div>

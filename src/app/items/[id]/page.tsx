@@ -417,19 +417,19 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
               <CardContent className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-gray-600">Created:</span>
-                  <span>{new Date(item.createdAt).toLocaleDateString()}</span>
+                  <span className="text-gray-600">{new Date(item.createdAt).toLocaleDateString()}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Updated:</span>
-                  <span>{new Date(item.updatedAt).toLocaleDateString()}</span>
+                  <span className="text-gray-600">{new Date(item.updatedAt).toLocaleDateString()}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Owner:</span>
-                  <span>{item.user.name || item.user.email}</span>
+                  <span className="text-gray-600">{item.user.name || item.user.email}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">ID:</span>
-                  <span className="font-mono text-xs">{item.id}</span>
+                  <span className="font-mono text-xs text-gray-400">{item.id}</span>
                 </div>
               </CardContent>
             </Card>

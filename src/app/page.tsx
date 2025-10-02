@@ -19,7 +19,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       {/* Header */}
       <header className="border-b bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4">
           <div className="flex h-16 justify-between items-center">
             <div className="flex items-center">
               <h1 className="text-xl font-bold text-blue-600">ReviewBoard</h1>
@@ -34,12 +34,12 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <main className="mx-auto max-w-6xl px-4 py-16">
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
             Deal & Issue Review System
           </h1>
-          <p className="text-xl text-gray-800 mb-8 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-800 mb-8 max-w-2xl mx-auto">
             Streamline your review process with automated risk scoring, 
             collaborative workflows, and comprehensive audit trails.
           </p>
@@ -52,7 +52,7 @@ export default function HomePage() {
         </div>
 
         {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <Card className="text-center">
             <CardHeader>
               <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />

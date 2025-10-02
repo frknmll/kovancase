@@ -175,8 +175,8 @@ export default function RulesPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="border-b bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex h-16 justify-between items-center">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="flex h-16 flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
             <div className="flex items-center space-x-4">
               <Button
                 variant="ghost"
@@ -198,7 +198,7 @@ export default function RulesPage() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900">Risk Scoring Rules</h2>
           <p className="text-gray-600">Manage the rules that determine how risk scores are calculated</p>
@@ -223,10 +223,10 @@ export default function RulesPage() {
               <div className="space-y-4">
                 {rules.map((rule) => (
                   <div key={rule.id} className="border rounded-lg p-4 hover:bg-gray-50">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                       <div className="flex-1">
-                        <div className="flex items-center space-x-3">
-                          <h3 className="font-semibold text-lg">{rule.name}</h3>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                          <h3 className="font-semibold text-lg text-gray-900">{rule.name}</h3>
                           <span className={`text-xs px-2 py-1 rounded-full ${
                             rule.active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
                           }`}>
@@ -255,7 +255,7 @@ export default function RulesPage() {
                           )}
                         </div>
                       </div>
-                      <div className="ml-4 flex space-x-2">
+                      <div className="flex flex-col sm:flex-row gap-2">
                         <Button
                           size="sm"
                           variant="outline"
@@ -336,7 +336,7 @@ export default function RulesPage() {
                 </div>
 
                 {/* Condition Fields */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label htmlFor="field" className="block text-sm font-medium text-gray-700 mb-1">
                       Field *

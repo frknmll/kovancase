@@ -178,7 +178,7 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl px-4">
           <div className="text-center">
             <XCircle className="mx-auto h-12 w-12 text-red-500 mb-4" />
             <h1 className="text-2xl font-bold text-gray-900 mb-2">Error</h1>
@@ -196,7 +196,7 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
   if (!item) {
     return (
       <div className="min-h-screen bg-gray-50 py-8">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl px-4">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900">Item not found</h1>
             <Button onClick={() => router.push('/dashboard')} className="mt-4">
@@ -230,7 +230,7 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl px-4">
         {/* Header */}
         <div className="mb-8">
           <Button 
@@ -242,13 +242,13 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
             Back to Dashboard
           </Button>
           
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">{item.title}</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{item.title}</h1>
               <p className="text-gray-600 mt-1">Created {new Date(item.createdAt).toLocaleDateString()}</p>
             </div>
             
-            <div className="flex space-x-2">
+            <div className="flex flex-col sm:flex-row gap-2">
               <Button variant="outline" onClick={deleteItem} className="text-red-600 hover:text-red-700">
                 <Trash2 className="mr-2 h-4 w-4" />
                 Delete
@@ -257,7 +257,7 @@ export default function ItemDetailPage({ params }: ItemDetailPageProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Item Details */}

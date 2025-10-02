@@ -259,13 +259,13 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="border-b bg-white shadow-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4">
           <div className="flex h-16 justify-between items-center">
             <div className="flex items-center">
-              <h1 className="text-xl font-semibold text-gray-900">ReviewBoard</h1>
+              <h1 className="text-lg sm:text-xl font-semibold text-gray-900">ReviewBoard</h1>
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <div className="hidden sm:flex items-center space-x-2">
                 <User className="h-4 w-4" />
                 <span className="text-sm text-gray-700">{session?.user?.email}</span>
               </div>
@@ -273,9 +273,11 @@ export default function DashboardPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => signOut({ callbackUrl: "/" })}
+                className="text-xs sm:text-sm"
               >
-                <LogOut className="mr-2 h-4 w-4" />
-                Sign Out
+                <LogOut className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+                <span className="hidden sm:inline">Sign Out</span>
+                <span className="sm:hidden">Out</span>
               </Button>
             </div>
           </div>
@@ -283,14 +285,14 @@ export default function DashboardPage() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900">Dashboard</h2>
           <p className="text-gray-600">Manage your items and review submissions</p>
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">Add New Item</CardTitle>
@@ -409,7 +411,7 @@ export default function DashboardPage() {
           </CardHeader>
           {showFilters && (
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Search */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -603,11 +605,11 @@ export default function DashboardPage() {
               <div className="space-y-4">
                 {items.map((item) => (
                   <div key={item.id} className="border rounded-lg p-4 hover:bg-gray-50">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                       <div className="flex-1">
                         <h3 className="text-lg font-bold text-gray-900">{item.title}</h3>
-                        <p className="text-gray-600 text-sm mt-1">{item.description}</p>
-                        <div className="flex items-center space-x-4 mt-2">
+                        <p className="text-gray-600 text-sm mt-1 line-clamp-2">{item.description}</p>
+                        <div className="flex flex-wrap items-center gap-2 mt-2">
                           <span className="text-sm font-medium text-green-600">
                             ${item.amount.toLocaleString()}
                           </span>
@@ -639,7 +641,7 @@ export default function DashboardPage() {
                           </span>
                         </div>
                         {item.tags.length > 0 && (
-                          <div className="flex space-x-1 mt-2">
+                          <div className="flex flex-wrap gap-1 mt-2">
                             {item.tags.map((tag, index) => (
                               <span key={index} className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
                                 {tag}
@@ -648,22 +650,28 @@ export default function DashboardPage() {
                           </div>
                         )}
                       </div>
-                      <div className="ml-4 flex space-x-2">
+                      <div className="flex flex-col sm:flex-row gap-2 lg:ml-4">
                         <Button
                           size="sm"
                           variant="ghost"
                           onClick={() => window.open(`/items/${item.id}`, '_blank')}
+                          className="justify-start sm:justify-center"
                         >
                           <ExternalLink className="h-4 w-4 mr-1" />
-                          View Details
+                          <span className="sm:hidden lg:inline">View</span>
+                          <span className="hidden sm:inline lg:hidden">View Details</span>
+                          <span className="hidden lg:inline"> Details</span>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           onClick={() => calculateRiskScore(item.id)}
+                          className="justify-start sm:justify-center"
                         >
                           <AlertTriangle className="h-4 w-4 mr-1" />
-                          {item.riskScore === null ? 'Calculate Risk' : 'Update Risk'}
+                          <span className="sm:hidden lg:inline">{item.riskScore === null ? 'Risk' : 'Update'}</span>
+                          <span className="hidden sm:inline lg:hidden">{item.riskScore === null ? 'Calculate Risk' : 'Update Risk'}</span>
+                          <span className="hidden lg:inline">{item.riskScore === null ? ' Score' : ' Risk'}</span>
                         </Button>
                       </div>
                     </div>
